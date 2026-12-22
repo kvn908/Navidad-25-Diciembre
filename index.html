@@ -154,83 +154,117 @@ h1{font:clamp(13px,3.6vw,26px)/1.6 'Press Start 2P',monospace;color:#fff;text-sh
     }
 }
 
-/* MEJORAS DE LA CARTA EN MOVILES */
-
-/* CARTA OPTIMIZADA PARA MOVILES */
+/* CARTA DEFINITIVA PARA MOVILES */
 
 @media screen and (max-width: 600px) {
 
-    /* La carta ocupa toda la pantalla */
+    /* Pantalla de lectura */
     #letter {
         position: fixed;
         inset: 0;
         padding: 0;
+        margin: 0;
         box-sizing: border-box;
         z-index: 100;
+        overflow: hidden;
     }
 
-    /* Contenedor principal */
+    #letter.on {
+        display: block;
+    }
+
+    /* Carta a pantalla completa */
     #letter .card {
+        position: absolute;
+        inset: 0;
+
         width: 100%;
-        max-width: none;
+        height: 100%;
         height: 100dvh;
+
+        max-width: none;
         max-height: none;
+
         box-sizing: border-box;
 
-        padding: 65px 24px 40px;
+        padding:
+            calc(30px + env(safe-area-inset-top))
+            22px
+            calc(40px + env(safe-area-inset-bottom));
+
+        background: #fff8ed;
 
         border: none;
+        box-shadow: none;
         border-radius: 0;
 
-        background: #fff6e5;
-        box-shadow: none;
-
+        overflow-x: hidden;
         overflow-y: auto;
+
         -webkit-overflow-scrolling: touch;
         overscroll-behavior: contain;
+
+        animation: none;
+        transform: none;
     }
 
-    /* Destinatario */
+    /* Título */
     #letter .card h2 {
-        font-size: 15px;
-        line-height: 2;
-        margin-bottom: 35px;
+        font-family: 'Press Start 2P', monospace;
+        font-size: 12px;
+        line-height: 1.8;
         text-align: center;
+        margin: 0 0 30px;
     }
 
-    /* Texto principal */
+    /* Mensaje */
     #letter .msg {
-        font-family: Arial, sans-serif;
-        font-size: 19px;
-        line-height: 1.8;
+        display: block;
+
+        width: 100%;
+        box-sizing: border-box;
+
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 18px;
+        font-weight: 400;
+        line-height: 1.55;
+
         color: #38291f;
 
+        text-align: left;
         white-space: pre-wrap;
         overflow-wrap: break-word;
+
         min-height: 0;
+        margin: 0;
+        padding: 0;
     }
 
     /* Firma */
     #letter .sig {
-        font-size: 12px;
-        line-height: 2;
-        margin-top: 35px;
-        margin-bottom: 30px;
+        font-size: 10px;
+        line-height: 1.8;
+        margin: 30px 0;
+        text-align: right;
     }
 
-    /* Boton de la sorpresa */
+    /* Botón final */
     #letter .btn {
         display: block;
-        width: 100%;
-        max-width: 350px;
-        margin: 25px auto;
 
-        padding: 20px 12px;
-        font-size: 11px;
-        line-height: 1.5;
+        width: 100%;
+        max-width: 320px;
+
+        margin: 30px auto 20px;
+        padding: 18px 12px;
+
+        font-size: 10px;
+        line-height: 1.6;
+
+        white-space: normal;
+        box-sizing: border-box;
     }
 }
-
 
 
 </style></head>
