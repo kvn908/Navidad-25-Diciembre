@@ -156,57 +156,78 @@ h1{font:clamp(13px,3.6vw,26px)/1.6 'Press Start 2P',monospace;color:#fff;text-sh
 
 /* MEJORAS DE LA CARTA EN MOVILES */
 
+/* CARTA OPTIMIZADA PARA MOVILES */
+
 @media screen and (max-width: 600px) {
 
-    /* Fondo de la carta */
+    /* La carta ocupa toda la pantalla */
     #letter {
+        position: fixed;
+        inset: 0;
+        padding: 0;
         box-sizing: border-box;
-        padding: 12px;
-        align-items: center;
+        z-index: 100;
     }
 
-    /* Contenedor de la carta */
+    /* Contenedor principal */
     #letter .card {
-        box-sizing: border-box;
         width: 100%;
-        max-width: 500px;
-        max-height: 88dvh;
-        padding: 24px 18px;
+        max-width: none;
+        height: 100dvh;
+        max-height: none;
+        box-sizing: border-box;
+
+        padding: 65px 24px 40px;
+
+        border: none;
+        border-radius: 0;
+
+        background: #fff6e5;
+        box-shadow: none;
+
         overflow-y: auto;
-        overscroll-behavior: contain;
         -webkit-overflow-scrolling: touch;
+        overscroll-behavior: contain;
     }
 
     /* Destinatario */
     #letter .card h2 {
-        font-size: 13px;
-        line-height: 1.8;
-        margin-bottom: 20px;
+        font-size: 15px;
+        line-height: 2;
+        margin-bottom: 35px;
+        text-align: center;
     }
 
-    /* Texto de la carta */
+    /* Texto principal */
     #letter .msg {
-        font-size: clamp(24px, 6vw, 29px);
-        line-height: 1.35;
+        font-family: Arial, sans-serif;
+        font-size: 19px;
+        line-height: 1.8;
+        color: #38291f;
+
         white-space: pre-wrap;
-        overflow-wrap: anywhere;
+        overflow-wrap: break-word;
         min-height: 0;
     }
 
     /* Firma */
     #letter .sig {
-        font-size: 11px;
-        line-height: 1.8;
-        margin-top: 22px;
+        font-size: 12px;
+        line-height: 2;
+        margin-top: 35px;
+        margin-bottom: 30px;
     }
 
     /* Boton de la sorpresa */
     #letter .btn {
-        font-size: 10px;
+        display: block;
+        width: 100%;
+        max-width: 350px;
+        margin: 25px auto;
+
+        padding: 20px 12px;
+        font-size: 11px;
         line-height: 1.5;
-        padding: 16px 12px;
-        max-width: 100%;
-        white-space: normal;
     }
 }
 
